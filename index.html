@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>韓国国立中央博物館 必見の10選｜오이시상のためのガイド</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1a1410; --paper:#f4efe6; --paper2:#ebe3d4;
+    --gold:#9a7b32; --gold-bright:#c19a43; --crimson:#7c2d2d; --celadon:#7d9a87;
+    --line:rgba(26,20,16,.14); --shadow:0 18px 50px rgba(26,20,16,.18);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Zen Kaku Gothic New',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+    background:radial-gradient(circle at 15% 10%,rgba(154,123,50,.10),transparent 45%),radial-gradient(circle at 85% 90%,rgba(124,45,45,.07),transparent 45%);}
+  .grain{position:fixed;inset:0;z-index:-1;opacity:.04;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+  header.hero{min-height:80vh;display:flex;flex-direction:column;justify-content:center;padding:7vw 8vw 4vw;position:relative;}
+  .kanji-bg{position:absolute;right:-2vw;top:6vh;font-family:'Shippori Mincho',serif;font-size:clamp(9rem,28vw,26rem);font-weight:800;color:rgba(124,45,45,.06);line-height:.8;user-select:none;pointer-events:none;}
+  .eyebrow{font-family:'Shippori Mincho',serif;letter-spacing:.5em;text-transform:uppercase;font-size:.72rem;color:var(--gold);margin-bottom:1.6rem;opacity:0;animation:rise .9s .1s forwards;}
+  .hero h1{font-family:'Shippori Mincho',serif;font-weight:800;font-size:clamp(2.4rem,6.5vw,5rem);line-height:1.08;max-width:16ch;opacity:0;animation:rise .9s .25s forwards;}
+  .hero h1 em{font-style:normal;color:var(--crimson);}
+  .hero .sub{margin-top:2rem;max-width:46ch;font-weight:300;font-size:1.05rem;color:#4a3f33;opacity:0;animation:rise .9s .45s forwards;}
+  .hero .meta{margin-top:2.5rem;display:flex;gap:2.5rem;flex-wrap:wrap;font-size:.85rem;opacity:0;animation:rise .9s .65s forwards;}
+  .hero .meta div{border-left:2px solid var(--gold);padding-left:1rem;}
+  .hero .meta span{display:block;color:var(--gold);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;}
+  .hero .meta strong{font-family:'Shippori Mincho',serif;font-weight:600;font-size:1rem;}
+  .hero .hint{margin-top:2rem;font-size:.82rem;color:var(--crimson);letter-spacing:.05em;opacity:0;animation:rise .9s .8s forwards;}
+  @keyframes rise{to{opacity:1;transform:translateY(0);}}
+  .eyebrow,.hero h1,.hero .sub,.hero .meta,.hero .hint{transform:translateY(28px);}
+
+  .strip{background:var(--ink);color:var(--paper);padding:1.1rem 8vw;display:flex;gap:3rem;overflow:hidden;white-space:nowrap;font-family:'Shippori Mincho',serif;font-size:.8rem;letter-spacing:.3em;}
+  .strip span{color:var(--gold-bright);}
+
+  .filters{position:sticky;top:0;z-index:40;background:rgba(244,239,230,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:1rem 8vw;display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;}
+  .filter-btn{font-family:'Shippori Mincho',serif;font-size:.8rem;padding:.4rem 1.1rem;border-radius:100px;border:1px solid var(--line);background:transparent;color:#5a4d3d;cursor:pointer;transition:.25s;letter-spacing:.05em;}
+  .filter-btn:hover{border-color:var(--gold);color:var(--gold);}
+  .filter-btn.active{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+
+  main{padding:5vw 8vw 6vw;max-width:1200px;margin:0 auto;}
+  .list-head{text-align:center;margin-bottom:3rem;}
+  .list-head h2{font-family:'Shippori Mincho',serif;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:700;}
+  .list-head p{color:#6a5d4d;margin-top:.5rem;font-weight:300;}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.4rem;}
+  .card{position:relative;background:linear-gradient(160deg,#fdfaf3,#efe7d7);border:1px solid var(--line);border-radius:16px;padding:1.8rem;cursor:pointer;overflow:hidden;transition:.4s cubic-bezier(.2,.7,.2,1);opacity:0;transform:translateY(30px);}
+  .card.in{opacity:1;transform:none;}
+  .card::after{content:"詳しく見る →";position:absolute;bottom:1.4rem;right:1.6rem;font-size:.75rem;color:var(--gold);letter-spacing:.08em;opacity:0;transition:.3s;}
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--gold);}
+  .card:hover::after{opacity:1;}
+  .card .num{font-family:'Shippori Mincho',serif;font-size:2.6rem;font-weight:800;color:rgba(154,123,50,.35);line-height:1;}
+  .card h3{font-family:'Shippori Mincho',serif;font-size:1.3rem;font-weight:700;margin-top:.5rem;}
+  .card .kr{font-size:.78rem;color:var(--crimson);margin-top:.15rem;font-weight:500;}
+  .card .era-badge{display:inline-block;margin-top:1rem;font-size:.68rem;letter-spacing:.12em;padding:.28rem .8rem;border-radius:100px;background:var(--crimson);color:#fff;}
+  .card .teaser{margin-top:1rem;font-size:.9rem;font-weight:300;color:#4a3f33;padding-right:5rem;}
+
+  .overlay{position:fixed;inset:0;z-index:100;background:rgba(26,20,16,.55);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;padding:5vh 4vw;overflow-y:auto;}
+  .overlay.open{display:flex;animation:fade .3s;}
+  @keyframes fade{from{opacity:0;}}
+  .modal{background:var(--paper);max-width:720px;width:100%;border-radius:20px;box-shadow:var(--shadow);overflow:hidden;position:relative;animation:pop .4s cubic-bezier(.2,.8,.2,1);}
+  @keyframes pop{from{transform:translateY(40px) scale(.97);opacity:0;}}
+  .modal-top{background:var(--ink);color:var(--paper);padding:2.2rem 2.4rem 1.8rem;position:relative;}
+  .modal-top .mnum{position:absolute;right:1.6rem;top:1.2rem;font-family:'Shippori Mincho',serif;font-size:4rem;font-weight:800;color:rgba(193,154,67,.3);line-height:1;}
+  .modal-top .mera{font-size:.72rem;letter-spacing:.2em;color:var(--gold-bright);text-transform:uppercase;}
+  .modal-top h2{font-family:'Shippori Mincho',serif;font-size:1.9rem;font-weight:700;margin-top:.4rem;}
+  .modal-top .mkr{font-size:.85rem;color:#cdbfa8;margin-top:.2rem;}
+  .modal-top .mtags{margin-top:1rem;display:flex;gap:.5rem;flex-wrap:wrap;}
+  .modal-top .mtag{font-size:.66rem;letter-spacing:.1em;padding:.25rem .7rem;border-radius:100px;background:rgba(244,239,230,.12);color:#e8ddc8;border:1px solid rgba(244,239,230,.2);}
+  .close{position:absolute;left:1.5rem;top:1.4rem;width:34px;height:34px;border-radius:50%;border:1px solid rgba(244,239,230,.3);background:transparent;color:var(--paper);font-size:1.1rem;cursor:pointer;transition:.25s;z-index:5;}
+  .close:hover{background:var(--crimson);border-color:var(--crimson);}
+
+  .tabs{display:flex;border-bottom:1px solid var(--line);background:var(--paper2);}
+  .tab{flex:1;padding:1rem;border:none;background:transparent;cursor:pointer;font-family:'Shippori Mincho',serif;font-size:.92rem;color:#6a5d4d;letter-spacing:.05em;transition:.25s;border-bottom:3px solid transparent;}
+  .tab:hover{color:var(--gold);}
+  .tab.active{color:var(--ink);border-bottom-color:var(--gold);background:var(--paper);}
+  .panels{padding:2rem 2.4rem 2.4rem;}
+  .panel{display:none;animation:slideup .35s;}
+  .panel.active{display:block;}
+  @keyframes slideup{from{opacity:0;transform:translateY(12px);}}
+  .panel p{font-weight:300;color:#3a3024;font-size:1rem;margin-bottom:1rem;}
+  .panel h4{font-family:'Shippori Mincho',serif;font-size:1.05rem;color:var(--gold);margin:1.4rem 0 .5rem;}
+  .factbox{background:rgba(154,123,50,.08);border-left:3px solid var(--gold);padding:1rem 1.3rem;border-radius:0 8px 8px 0;margin-top:1rem;font-size:.95rem;}
+  .factbox b{font-family:'Shippori Mincho',serif;color:var(--gold);}
+  .timeline-detail{display:flex;gap:1rem;margin-top:1rem;}
+  .timeline-detail .yr{font-family:'Shippori Mincho',serif;font-weight:700;color:var(--crimson);white-space:nowrap;min-width:96px;}
+
+  footer{background:var(--ink);color:var(--paper);padding:5vw 8vw;text-align:center;margin-top:3rem;}
+  footer .ja{font-family:'Shippori Mincho',serif;font-size:1.4rem;margin-bottom:1rem;}
+  footer p{font-weight:300;font-size:.9rem;color:#cdbfa8;max-width:50ch;margin:0 auto .4rem;}
+  footer .tip{margin-top:2rem;font-size:.8rem;color:var(--gold-bright);letter-spacing:.1em;}
+  footer .credit{margin-top:2.5rem;font-size:.72rem;color:#7a6e5c;letter-spacing:.15em;}
+
+  body.locked{overflow:hidden;}
+  @media(max-width:640px){.card .teaser{padding-right:0;}.modal-top h2{font-size:1.5rem;}}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<header class="hero">
+  <div class="kanji-bg">韓</div>
+  <div class="eyebrow">国立中央博物館 ガイド</div>
+  <h1>必ず見たい<br><em>10</em>の至宝</h1>
+  <p class="sub">大石さんへ。ソウル・龍山の国立中央博物館で、韓国の歴史を凝縮した10点をご案内します。良い一日を。</p>
+  <div class="meta">
+    <div><span>場所</span><strong>ソウル 龍山区</strong></div>
+    <div><span>入場料</span><strong>常設展 無料</strong></div>
+    <div><span>所要時間</span><strong>約 2〜3時間</strong></div>
+  </div>
+  <div class="hint">▼ カードをタップすると、歴史背景と展示物の詳細が開きます</div>
+</header>
+
+<div class="strip">
+  <span>◆</span> 先史時代 <span>◆</span> 三国時代 <span>◆</span> 統一新羅 <span>◆</span> 高麗 <span>◆</span> 朝鮮 <span>◆</span> 韓国五千年の旅 <span>◆</span> 先史時代 <span>◆</span> 三国時代
+</div>
+
+<div class="filters" id="filters"></div>
+
+<main>
+  <div class="list-head">
+    <h2>10の至宝</h2>
+    <p>時代で絞り込み、カードを開いて深く知る</p>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  <div class="ja">良いご観覧を、大石さん</div>
+  <p>常設展示は7館39室、約1万点の文化遺産が並びます。すべて無料で観覧できます。</p>
+  <div class="tip">💡 「思惟の部屋」の半跏思惟像は必見 — 写真撮影も可能です</div>
+  <div class="credit">FOR 오이시상 · MADE BY 쑤구이 · 国立中央博物館 非公式ガイド</div>
+</footer>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script>
+const relics = [
+  { no:"01", eraKey:"prehistoric", era:"旧石器時代", ja:"握斧(にぎりおの)", kr:"주먹도끼 / Acheulean Hand Axe",
+    tags:["約30万年前","石器","全谷里出土"],
+    teaser:"東アジアの考古学を書き換えた一石。",
+    history:{ intro:"朝鮮半島に人類が暮らし始めた旧石器時代。狩猟と採集を中心とする移動生活が営まれていました。",
+      timeline:[["約70万年前","ホモ・エレクトスがユーラシアへ拡散"],["約30万年前","この握斧が全谷里で使われる"],["1978年","在韓米兵グレッグ・ボーエンが発見"]],
+      fact:"発見当時、世界の学界は『東アジアにはアシュール型石器は存在しない』(モヴィウス説)と信じていました。" },
+    item:{ desc:"先のとがった楕円形の石器で、丸い部分を手で握って解体・掘削など多用途に使いました。石の両面を打ち欠き、ジグザグの鋭い刃を作っています。あらかじめ完成形を想定して計画的に作られた点が特徴です。",
+      detail:"素材は石英岩(クォーツァイト)。重量感のある握り心地で、当時の人類の高度な認知能力を示します。",
+      fact:"<b>見どころ —</b> 東アジアで初めて確認されたアシュール型握斧。モヴィウス説を覆し、世界考古学史を塗り替えた一品です。" } },
+
+  { no:"02", eraKey:"prehistoric", era:"新石器時代", ja:"櫛目文土器", kr:"빗살무늬토기 / Comb-pattern Pottery",
+    tags:["約6000年前","土器","ソウル岩寺洞"],
+    teaser:"定住生活の始まりを告げる砲弾形の器。",
+    history:{ intro:"気候が温暖化し、人々が川辺や海辺に定住を始めた新石器時代。漁労・採集とともに土器づくりが広まりました。",
+      timeline:[["前8000年頃","韓半島で土器づくりが始まる"],["前4000年頃","櫛目文土器が全盛期を迎える"],["前2000年頃","農耕の本格化とともに無文土器へ移行"]],
+      fact:"先の尖った底は、砂地に突き立てて使うため。定住地が川辺・海辺だったことを物語ります。" },
+    item:{ desc:"砲弾形の本体に、櫛のような道具で点と線の幾何学文様を全面に刻んでいます。文様は単なる装飾でなく、自然とともに生きた人々の世界観の表れと考えられます。",
+      detail:"低温で野焼きされた素焼き。容量が大きく、木の実や魚の貯蔵・調理に使われました。",
+      fact:"<b>見どころ —</b> 韓国新石器時代を代表する土器。日本の縄文土器と同時代で、東アジアの土器文化を比較できる絶好の対象です。" } },
+
+  { no:"03", eraKey:"prehistoric", era:"青銅器時代", ja:"多鈕細文鏡", kr:"다뉴세문경 / Bronze Mirror",
+    tags:["前4〜3世紀","青銅器","国宝"],
+    teaser:"現代技術でも再現困難な超精密の鏡。",
+    history:{ intro:"階級社会が芽生えた青銅器時代。青銅器は実用品でなく、首長の権威と祭祀を象徴する宝物でした。",
+      timeline:[["前10世紀頃","韓半島で青銅器文化が始まる"],["前4〜3世紀","多鈕細文鏡が製作される"],["後代","日本・弥生文化へも青銅器技術が伝播"]],
+      fact:"裏面には1万本以上の線が刻まれ、線の間隔はわずか0.3mm。現代の職人でも完全再現は困難とされます。" },
+    item:{ desc:"鏡の裏面に紐を通すつまみ(鈕)が複数あり、極細の直線で精密な幾何学文様を構成しています。表面は磨いて顔を映す鏡として機能しました。",
+      detail:"鋳型に文様を刻む技術の極致。日光を反射して権威を演出する祭祀具だったと考えられます。",
+      fact:"<b>見どころ —</b> 古代韓国の青銅鋳造技術の頂点。肉眼では線が見分けられないほどの精密さに注目を。" } },
+
+  { no:"04", eraKey:"threekingdoms", era:"三国時代・百済", ja:"百済 金銅大香炉", kr:"백제 금동대향로 / Gilt-bronze Incense Burner",
+    tags:["6〜7世紀","金属工芸","国宝"],
+    teaser:"道教と仏教が溶け合う『世紀の発見』。",
+    history:{ intro:"百済は洗練された美意識と国際性で知られた王国。中国南朝や倭(日本)とも活発に交流しました。",
+      timeline:[["6〜7世紀","百済王室の祭祀のため製作"],["660年","百済滅亡、工房跡に埋められる"],["1993年","扶余・陵山里の寺院跡で奇跡的に出土"]],
+      fact:"水を張った穴に倒れた状態で見つかり、泥が酸素を遮断したため1300年以上ほぼ無傷で保存されました。" },
+    item:{ desc:"高さ約64cm。蓋には74の峰々と仙人・動物・楽士、頂には羽を広げた鳳凰、台座には龍が雲を巻き上げる姿が表現されています。香の煙が峰の間から立ちのぼる仕掛けです。",
+      detail:"道教の理想郷(神山)と仏教の蓮華(台座の龍)が一体化した、百済の世界観の結晶。",
+      fact:"<b>見どころ —</b> 百済文化の繊細さと豊かさを象徴する韓国屈指の名品。煙が出る孔の位置を探してみてください。" } },
+
+  { no:"05", eraKey:"threekingdoms", era:"三国時代・新羅", ja:"新羅 金冠", kr:"금관 / Silla Gold Crown",
+    tags:["5〜6世紀","黄金","慶州出土"],
+    teaser:"『黄金の国・新羅』の象徴。",
+    history:{ intro:"新羅は『黄金の国』と呼ばれ、王族の古墳から大量の金製品が出土しました。北方遊牧民との文化交流もうかがえます。",
+      timeline:[["4〜6世紀","新羅の積石木槨墳が築かれる"],["5〜6世紀","この金冠が王族の副葬品となる"],["1921〜70年代","慶州の古墳群から相次いで発見"]],
+      fact:"立木と鹿角のモチーフはシベリア・シャーマニズムとの関連が指摘され、ユーラシア交流史の証拠とされます。" },
+    item:{ desc:"『出』字形の立木と鹿角を象った装飾の冠。勾玉(まがたま)と金の円板(歩揺)を無数に下げ、動くたびに揺れて光を放ちます。",
+      detail:"純度の高い金板を切り抜き、細い金線でつないだ精巧な造り。実用より儀礼・副葬用と考えられます。",
+      fact:"<b>見どころ —</b> 世界の現存古代金冠の大半が新羅製。揺れる歩揺と勾玉の組み合わせの華やかさを堪能してください。" } },
+
+  { no:"06", eraKey:"threekingdoms", era:"三国時代", ja:"金銅半跏思惟像", kr:"금동미륵보살반가사유상 / Pensive Bodhisattva",
+    tags:["7世紀初頭","仏教彫刻","国宝83号"],
+    teaser:"日本・広隆寺の像とそっくり。大石さん必見。",
+    history:{ intro:"仏教が三国に広まった時代。弥勒(未来仏)が衆生の救済を思索する『半跏思惟』の姿は、東アジア全域で愛されました。",
+      timeline:[["6世紀","三国に仏教が公伝"],["7世紀初頭","この半跏思惟像が製作される"],["7世紀","同型の木造像が日本・広隆寺に伝わる"]],
+      fact:"日本の国宝・広隆寺『宝冠弥勒』と姿勢・表情が酷似。古代日韓の仏教交流を物語る象徴として、両国で研究されています。" },
+    item:{ desc:"右足を左膝に乗せ、右手の指をそっと頬に添えて瞑想する弥勒菩薩。簡素な装飾の中に、流れるような身体線と、口元にわずかに浮かぶ微笑が深い精神性を湛えています。",
+      detail:"高さ約93.5cm。専用展示室『思惟の部屋(사유의 방)』で、もう一体の半跏思惟像と並んで展示。照明と空間設計が秀逸で、写真撮影も可能です。",
+      fact:"<b>見どころ —</b> 韓国美術の最高峰。大石さんはぜひ広隆寺の弥勒像を思い出しながら、横顔の微笑を観てください。" } },
+
+  { no:"07", eraKey:"unifiedsilla", era:"統一新羅", ja:"聖徳大王神鐘(エミレの鐘)", kr:"성덕대왕신종 / Divine Bell",
+    tags:["771年","梵鐘","国宝"],
+    teaser:"『エミレ…』と聞こえる伝説の音色。",
+    history:{ intro:"三国を統一した新羅は、仏教を国家の精神的支柱とし、壮大な仏教美術を生み出しました。",
+      timeline:[["742年","景徳王が父・聖徳王のため鋳造を発願"],["771年","恵恭王の代に完成"],["現在","慶州国立博物館に保存(本品)"]],
+      fact:"『鋳造の際に子供を捧げたため、撞くと母を呼ぶ「エミレ(母さん)」と聞こえる』という哀しい伝説が残ります(史実ではありません)。" },
+    item:{ desc:"高さ3.7m、重さ約19トンの巨大な梵鐘。表面には蓮華の上で香炉を捧げる飛天(天女)が優美に浮き彫りされ、撞くと驚くほど長く澄んだ余韻を引きます。",
+      detail:"科学的に解析しても再現困難な複雑な倍音構造をもち、その音響は東アジアの鋳造技術の到達点とされます。",
+      fact:"<b>見どころ —</b> 東アジア最大級の梵鐘。飛天の浮き彫りの優美さと、伝説の音色のエピソードをあわせて味わってください。" } },
+
+  { no:"08", eraKey:"goryeo", era:"高麗時代", ja:"青磁象嵌雲鶴文梅瓶", kr:"청자 상감운학문 매병 / Celadon Maebyeong",
+    tags:["12世紀","高麗青磁","国宝"],
+    teaser:"中国も『天下第一』と讃えた翡色。",
+    history:{ intro:"高麗は仏教文化が花開き、洗練された貴族文化のもとで世界最高水準の青磁を生み出しました。",
+      timeline:[["10世紀","中国から青磁技術が伝来"],["12世紀","高麗独自の象嵌青磁が完成・全盛"],["13世紀以降","モンゴル侵攻などで次第に衰退"]],
+      fact:"中国宋代の書物も『高麗青磁の翡色(ひしょく)は天下第一』と絶賛。象嵌技法は高麗の独創でした。" },
+    item:{ desc:"翡翠のような青緑色の地に、雲間を舞う鶴を象嵌で表した梅瓶。器面に文様を彫り、白土・赤土を埋め込んでから釉をかけて焼く、高麗独自の象嵌技法で作られています。",
+      detail:"なだらかな肩から裾へ流れる曲線が優美。無数の鶴が天へ昇っていく構図に、高麗人の理想世界が込められています。",
+      fact:"<b>見どころ —</b> 世界陶磁史に輝く高麗の美意識の頂点。光の角度で変わる翡色の深みに注目を。" } },
+
+  { no:"09", eraKey:"joseon", era:"朝鮮時代", ja:"歳寒図(さいかんず)", kr:"세한도 / Winter Scene",
+    tags:["1844年","文人画","国宝180号"],
+    teaser:"逆境でも変わらぬ友情を描いた水墨。",
+    history:{ intro:"朝鮮時代後期、儒学(性理学)の教養を備えた文人たちが、技巧より精神性を重んじる文人画を描きました。",
+      timeline:[["1840年","金正喜(キム・ジョンヒ)が済州島に流刑"],["1844年","変わらず尽くす弟子・李尚迪に本作を贈る"],["近代","数奇な経緯を経て韓国に帰還、国宝に指定"]],
+      fact:"作者の金正喜は『秋史体』で知られる当代随一の書家・学者。流刑の逆境の中でこの絵を描きました。" },
+    item:{ desc:"枯れた松と柏、そして粗末な家屋を、極限まで省略した簡潔な筆致で描いた水墨画。『歳寒(厳冬)になって初めて松柏の常緑を知る』という論語の一節に着想しています。",
+      detail:"広大な余白そのものが厳しい冬の空気を表現。絵に添えられた金正喜直筆の文章も鑑賞の核心です。",
+      fact:"<b>見どころ —</b> 朝鮮文人画の最高傑作。描かれた線の少なさと、余白の緊張感が生む気品を感じてください。" } },
+
+  { no:"10", eraKey:"joseon", era:"朝鮮時代", ja:"白磁鉄画 葡萄文壺", kr:"백자 철화 포도무늬 항아리 / White Porcelain Jar",
+    tags:["18世紀","朝鮮白磁","国宝"],
+    teaser:"純白に大胆な葡萄。朝鮮の美意識の結晶。",
+    history:{ intro:"清廉・質素を重んじた朝鮮王朝では、華美な高麗青磁に代わり、白磁が王室と士大夫の器として尊ばれました。",
+      timeline:[["15世紀","朝鮮王室の官窯で白磁づくりが始まる"],["18世紀","鉄絵(鉄画)で文様を描く白磁が流行"],["現在","朝鮮白磁を代表する名品として展示"]],
+      fact:"葡萄は子孫繁栄の象徴。絵を描いたのは陶工ではなく、宮廷の画員だったと考えられています。" },
+    item:{ desc:"純白の地に、酸化鉄の顔料(鉄砂)で葡萄の蔓と葉、実を絵画のように描いた大壺。余白を大きく生かした大胆な構図と、にじみやかすれを生かした自在な筆致が魅力です。",
+      detail:"画面の片側に葡萄を寄せ、反対側を大きく空ける構図は、絵画的でありながら余白の美を体現しています。",
+      fact:"<b>見どころ —</b> 装飾を抑えた白磁の気品は、現代のデザイナーにも影響を与え続けています。筆の勢いと余白のバランスを。" } }
+];
+
+const eras = [
+  {key:"all", label:"すべて"},
+  {key:"prehistoric", label:"先史時代"},
+  {key:"threekingdoms", label:"三国時代"},
+  {key:"unifiedsilla", label:"統一新羅"},
+  {key:"goryeo", label:"高麗"},
+  {key:"joseon", label:"朝鮮"}
+];
+
+const fwrap = document.getElementById('filters');
+eras.forEach((e,i)=>{
+  const b=document.createElement('button');
+  b.className='filter-btn'+(i===0?' active':'');
+  b.textContent=e.label; b.dataset.key=e.key;
+  b.onclick=()=>{ document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); renderGrid(e.key); };
+  fwrap.appendChild(b);
+});
+
+const grid=document.getElementById('grid');
+function renderGrid(filter){
+  grid.innerHTML='';
+  relics.filter(r=>filter==='all'||r.eraKey===filter).forEach((r,idx)=>{
+    const c=document.createElement('div');
+    c.className='card';
+    c.innerHTML=`<div class="num">${r.no}</div>
+      <h3>${r.ja}</h3>
+      <div class="kr">${r.kr}</div>
+      <span class="era-badge">${r.era}</span>
+      <p class="teaser">${r.teaser}</p>`;
+    c.onclick=()=>openModal(r);
+    grid.appendChild(c);
+    requestAnimationFrame(()=>setTimeout(()=>c.classList.add('in'), idx*60));
+  });
+}
+
+const overlay=document.getElementById('overlay');
+const modal=document.getElementById('modal');
+function openModal(r){
+  const tl=r.history.timeline.map(t=>`<div class="timeline-detail"><span class="yr">${t[0]}</span><span>${t[1]}</span></div>`).join('');
+  modal.innerHTML=`
+    <button class="close" onclick="closeModal()">✕</button>
+    <div class="modal-top">
+      <div class="mnum">${r.no}</div>
+      <div class="mera">${r.era}</div>
+      <h2>${r.ja}</h2>
+      <div class="mkr">${r.kr}</div>
+      <div class="mtags">${r.tags.map(t=>`<span class="mtag">${t}</span>`).join('')}</div>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-p="history">📜 歴史背景</button>
+      <button class="tab" data-p="item">🏛 展示物の詳細</button>
+    </div>
+    <div class="panels">
+      <div class="panel active" data-panel="history">
+        <p>${r.history.intro}</p>
+        <h4>時代の流れ</h4>
+        ${tl}
+        <div class="factbox"><b>歴史の豆知識 —</b> ${r.history.fact}</div>
+      </div>
+      <div class="panel" data-panel="item">
+        <p>${r.item.desc}</p>
+        <h4>細部の見どころ</h4>
+        <p>${r.item.detail}</p>
+        <div class="factbox">${r.item.fact}</div>
+      </div>
+    </div>`;
+  modal.querySelectorAll('.tab').forEach(tab=>{
+    tab.onclick=()=>{
+      modal.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      modal.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+      tab.classList.add('active');
+      modal.querySelector(`.panel[data-panel="${tab.dataset.p}"]`).classList.add('active');
+    };
+  });
+  overlay.classList.add('open');
+  document.body.classList.add('locked');
+}
+function closeModal(){ overlay.classList.remove('open'); document.body.classList.remove('locked'); }
+overlay.onclick=(e)=>{ if(e.target===overlay) closeModal(); };
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+
+renderGrid('all');
+</script>
+</body>
+</html>
